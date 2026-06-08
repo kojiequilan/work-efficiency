@@ -16,7 +16,7 @@ export default function Navigation({ activeTab, onTabChange, onAddPost }: Naviga
       <div className="flex items-center justify-around max-w-lg mx-auto px-2 py-2">
         <button
           onClick={() => onTabChange('home')}
-          className={`flex flex-col items-center gap-0.5 px-4 py-1.5 rounded-xl transition-colors ${
+          className={`flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl transition-colors ${
             activeTab === 'home'
               ? 'text-pink-500'
               : 'text-gray-400 dark:text-gray-500'
@@ -27,15 +27,8 @@ export default function Navigation({ activeTab, onTabChange, onAddPost }: Naviga
         </button>
 
         <button
-          onClick={onAddPost}
-          className="flex flex-col items-center justify-center w-14 h-14 bg-gradient-to-br from-pink-400 to-pink-600 rounded-full shadow-lg shadow-pink-200 dark:shadow-pink-900 -mt-5 active:scale-95 transition-transform"
-        >
-          <Plus size={26} strokeWidth={2.5} className="text-white" />
-        </button>
-
-        <button
           onClick={() => onTabChange('calendar')}
-          className={`flex flex-col items-center gap-0.5 px-4 py-1.5 rounded-xl transition-colors ${
+          className={`flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl transition-colors ${
             activeTab === 'calendar'
               ? 'text-pink-500'
               : 'text-gray-400 dark:text-gray-500'
@@ -43,6 +36,25 @@ export default function Navigation({ activeTab, onTabChange, onAddPost }: Naviga
         >
           <Calendar size={22} strokeWidth={activeTab === 'calendar' ? 2.5 : 1.8} />
           <span className="text-[10px] font-medium">カレンダー</span>
+        </button>
+
+        <button
+          onClick={onAddPost}
+          className="flex flex-col items-center justify-center w-14 h-14 bg-gradient-to-br from-pink-400 to-pink-600 rounded-full shadow-lg shadow-pink-200 dark:shadow-pink-900 -mt-5 active:scale-95 transition-transform"
+        >
+          <Plus size={26} strokeWidth={2.5} className="text-white" />
+        </button>
+
+        <button
+          onClick={() => onTabChange('analytics')}
+          className={`flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl transition-colors ${
+            activeTab === 'analytics'
+              ? 'text-pink-500'
+              : 'text-gray-400 dark:text-gray-500'
+          }`}
+        >
+          <BarChart2 size={22} strokeWidth={activeTab === 'analytics' ? 2.5 : 1.8} />
+          <span className="text-[10px] font-medium">分析</span>
         </button>
       </div>
     </nav>
